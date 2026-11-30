@@ -1,6 +1,6 @@
 # Ambiente macOS: critérios e armadilhas da Fase 0
 
-Script: `.agents/scripts/check_memoria.py` (só leitura; `--limpar` pede ok). Testes: `.agents/scripts/tests/test_check_memoria.py`.
+Script: `.agents/scripts/check_memoria.py` (só leitura; `--limpar` pede ok; `--varredura` age sem perguntar só nos casos abaixo). Testes: `.agents/scripts/tests/test_check_memoria.py`.
 
 ## Critérios que o script aplica (não relaxar à mão)
 | Alvo | Critério |
@@ -12,6 +12,21 @@ Script: `.agents/scripts/check_memoria.py` (só leitura; `--limpar` pede ok). Te
 | Sessão atual | a cadeia de pais do script (terminal, host, Electron) e todo processo chamado `Antigravity IDE`, `Electron` ou `launchd` são excluídos de qualquer ação e da lista de alvos (podem aparecer em "Mais pesados", que é só informativo). |
 
 Sinal: `SIGTERM`; `SIGKILL` só com um segundo ok e só para quem ainda vive 8 s depois. O script sinaliza só os alvos listados (`agy` órfão, host "Plugin" parado, MCP/`claude`/`kilo`/`codex` órfão), nunca os filhos de um alvo. Um filho só vira alvo depois, quando o pai morre e ele passa a `ppid=1`; por isso o script manda rodar o check de novo. Observado em 2026-11-18 (registro em `memory.md`), não garantido: depois do `SIGTERM` num `agy` (1h54, 11 MCPs filhos), 0 dos 11 seguiam vivos.
+
+## `--varredura`: o que age sozinho
+| Ação | Alvo | Como |
+|---|---|---|
+| Fechar app | `OneDrive`, `Google Drive`, `Dropbox`, `Telegram`, `Slack` (só se abertos) | `osascript` `quit` (como ⌘Q); espera 8 s; quem não sair só é listado. Nunca `SIGKILL`. |
+| Encerrar órfão | os mesmos alvos do `--limpar` | `SIGTERM` sem perguntar; sobreviventes só listados (`SIGKILL` exige ok). |
+Nada mais é fechado sozinho: Chrome, WhatsApp, Docker, navegadores do Playwright e qualquer janela ou conversa do Antigravity pedem o ok do dono. `Dropbox` deixa o `garcon` (extensão do Finder, ~4 MB) vivo: é do macOS, não conta.
+
+## Nome completo e consumo (como o script mede)
+- `top -stats pid,command,...` corta o comando em 16 caracteres. O nome completo vem da pasta `.app` mais externa do caminho do processo (`Dropbox.app`, não o helper aninhado).
+- Consumo = `mem` + `cmprs` do `top` (o que está na RAM e o que já foi comprimido), somado por app. `top -n 600` cobre todos os processos; `-n 15` só os maiores.
+- Janelas do Antigravity: `~/Library/Application Support/Antigravity IDE/logs/<sessão mais recente>/window*/`. `exthost/exthost.log` traz `Extension host with pid N started`; o projeto é o caminho mais citado nos logs da janela (`grupo/projeto`, mais um terceiro nível só no padrão `PREFIXO - Nome`, p.ex. `Plinq/Martech/PLQ - Videos Confy`); a última atividade é a hora do log do Claude Code. Os "renderer" (interface) são filhos do processo principal, não do host: não entram no consumo da janela.
+- A lista de janelas abertas de verdade vem do macOS: `osascript -e 'tell application "System Events" to tell process "Antigravity IDE" to get name of every window'` (precisa de permissão de Acessibilidade). Fechar uma janela: clicar no botão `AXCloseButton` dela; o host dela sai junto.
+- Um host que morreu e voltou: a janela 4 (host morto às 11:08) reabriu como janela 5 (host novo 11:12). Cruze projeto e hora antes de dizer que uma janela "não é identificada".
+- Observado em 2026-11-30 (swap 12,2 GB, compressor 8,6 GB): fechar OneDrive/Drive/Dropbox/Telegram/Slack, Chrome (≈5 GB comprimido) e uma janela do Antigravity (≈1,8 GB) levou o swap a 1,3 GB e o compressor a 3,2 GB. Os dois órfãos sozinhos tiraram 3 GB do compressor.
 
 ## Medir de verdade
 - `ps -o rss` subestima o que foi para o swap/compressor. Use `top -l 1 -o mem -stats pid,command,mem,cmprs` (footprint e comprimido por processo).

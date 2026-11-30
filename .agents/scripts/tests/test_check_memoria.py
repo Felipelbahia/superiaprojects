@@ -355,6 +355,84 @@ class Item9DockerOnlyAdvises(unittest.TestCase):
         self.assertNotIn('"docker"', src)
 
 
+class AppsSystem(FakeSystem):
+    """FakeSystem with Slack, Dropbox and Chrome open, a top listing for them and a fake Antigravity log tree."""
+
+    def __init__(self, logs_root="", **kw):
+        super().__init__(**kw)
+        self.quit = []
+        self._logs = logs_root
+
+    def ps_comm(self):
+        return super().ps_comm() + self._filter((FIX / "ps_comm_apps.txt").read_text(encoding="utf-8"))
+
+    def top_all(self):
+        return (FIX / "top_all.txt").read_text(encoding="utf-8")
+
+    def quit_app(self, name):
+        self.quit.append(name)
+        for pid in {"Slack": (8100, 8101), "Dropbox": (8200,)}.get(name, ()):
+            self.dead.add(pid)
+
+    def logs_root(self):
+        return self._logs
+
+
+class Item10Varredura(unittest.TestCase):
+    def test_closes_only_the_five_apps_and_never_chrome(self):
+        s = AppsSystem()
+        code, out = run(["--varredura"], s)
+        self.assertEqual(code, 0)
+        self.assertEqual(set(s.quit), {"Slack", "Dropbox"})  # only the listed ones that were open
+        self.assertNotIn("Google Chrome", s.quit)
+        self.assertNotIn(8300, {pid for pid, _ in s.kills})
+        self.assertEqual(set(cm.AUTO_QUIT_APPS), {"OneDrive", "Google Drive", "Dropbox", "Telegram", "Slack"})
+
+    def test_kills_orphans_with_sigterm_without_asking(self):
+        s = AppsSystem()
+        run(["--varredura"], s)
+        self.assertEqual(s.prompts, [])
+        killed = {pid for pid, sig in s.kills if sig == 15}
+        self.assertEqual(killed, EXPECTED_TARGETS)
+        self.assertTrue(all(sig == 15 for _, sig in s.kills))  # SIGKILL always needs an ok
+
+    def test_inventory_has_full_app_names_and_consumption(self):
+        s = AppsSystem()
+        out = run(["--varredura"], s)[1]
+        self.assertIn("Google Chrome  2 processos  6,3 GB", out)  # 500+1000+3000+2000 MB, full name
+        self.assertNotIn("Google Chrome H ", out)  # top's 16-char truncation must not leak
+        self.assertNotIn("Slack  2 processos", out)  # closed apps are gone from the list
+        self.assertIn("Apps fechados: Dropbox, Slack", out)
+        self.assertNotIn("Ainda abertos", out)  # Dropbox's Finder extension (.appex) staying alive is not "still open"
+
+    def test_survivors_are_reported_not_force_killed(self):
+        s = AppsSystem(stubborn={38449})
+        out = run(["--varredura"], s)[1]
+        self.assertIn("Ainda vivos (SIGKILL só com ok): 38449", out)
+        self.assertNotIn((38449, 9), s.kills)
+
+    def test_app_name_takes_outermost_bundle(self):
+        self.assertEqual(cm.app_name("/Applications/Dropbox.app/Contents/Frameworks/Dropbox Helper (GPU).app/Contents/MacOS/x"), "Dropbox")
+        self.assertIsNone(cm.app_name("/usr/local/bin/node"))
+
+    def test_windows_read_from_logs_with_full_project_name(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            w = Path(tmp) / "20261130T075717" / "window1"
+            (w / "exthost" / "Anthropic.claude-code").mkdir(parents=True)
+            (w / "exthost" / "exthost.log").write_text("x [info] Extension host with pid 2012 started\n")
+            (w / "exthost" / "Anthropic.claude-code" / "c.log").write_text(
+                "cwd: /Users/dono/Documents/IA Projects/Plinq/Martech/PLQ - Videos Confy\n")
+            s = AppsSystem(logs_root=tmp)
+            procs = cm.build_procs(s.ps_comm(), s.ps_args())
+            rows = cm.read_windows(tmp, procs, {})
+        self.assertEqual(rows[0]["project"], "Plinq/Martech/PLQ - Videos Confy")
+        self.assertTrue(rows[0]["alive"])
+
+    def test_windows_dead_host_and_missing_logs(self):
+        self.assertEqual(cm.read_windows("/nonexistent/logs", {}, {}), [])
+
+
 class DocsMatchCode(unittest.TestCase):
     """What the skill's reference promises about thresholds, markers, protection and waits must match the code."""
 
@@ -367,6 +445,13 @@ class DocsMatchCode(unittest.TestCase):
             self.assertIn(f"`{marker}`", self.doc)
         for name in cm.PROTECTED_EXES:
             self.assertIn(f"`{name}`", self.doc)
+
+    def test_auto_quit_apps_are_documented_in_reference_and_skill(self):
+        skill = (SCRIPTS.parent / "skills" / "auditing-memory-usage" / "SKILL.md").read_text(encoding="utf-8")
+        for app in cm.AUTO_QUIT_APPS:
+            self.assertIn(f"`{app}`", self.doc)
+            self.assertIn(app, skill)
+        self.assertIn("--varredura", skill)
 
     def test_limits_wait_and_age_are_documented_as_coded(self):
         pair = lambda k: "{:g}/{:g}".format(*cm.LIMITS[k])

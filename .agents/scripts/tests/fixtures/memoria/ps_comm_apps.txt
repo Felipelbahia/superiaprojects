@@ -1,0 +1,6 @@
+ 8100     1    03:00:00 S    /Applications/Slack.app/Contents/MacOS/Slack
+ 8101  8100    03:00:00 S    /Applications/Slack.app/Contents/Frameworks/Slack Helper (Renderer).app/Contents/MacOS/Slack Helper (Renderer)
+ 8200     1    03:00:00 S    /Applications/Dropbox.app/Contents/MacOS/Dropbox
+ 8300     1    03:00:00 S    /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+ 8301  8300    03:00:00 S    /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/1/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)
+ 8201     1    03:00:00 S    /Applications/Dropbox.app/Contents/PlugIns/garcon.appex/Contents/MacOS/garcon

@@ -1,0 +1,8 @@
+Processes: 600 total
+PID    COMMAND          MEM    CMPRS
+8101   Slack Helper (R  300M   200M
+8100   Slack            100M   50M
+8200   Dropbox          80M    10M
+8300   Google Chrome    500M   1000M
+8301   Google Chrome H  3000M  2000M
+53000  python3.12       1203M  800M
