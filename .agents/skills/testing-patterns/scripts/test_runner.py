@@ -199,6 +199,20 @@ def main():
     
     # Run tests
     result = run_tests(cmd, project_path)
+
+    # unittest found nothing: projects whose tests are scripts (testes/<flow>/verificar.py, rodar.py) would pass blank.
+    if test_info["framework"] == "unittest" and "Ran 0 tests" in (result["error"] + result["output"]):
+        scripts = sorted([*project_path.glob("testes/*/verificar.py"), *project_path.glob("testes/*/rodar.py")])
+        if scripts:
+            failed = [s for s in scripts if subprocess.run([sys.executable, "-I", str(s)], cwd=str(project_path),
+                      check=False, capture_output=True).returncode != 0]
+            result.update(passed=not failed, tests_run=len(scripts), tests_failed=len(failed),
+                          tests_passed=len(scripts) - len(failed), output="", error="")
+            for s in failed:
+                print(f"[FAIL] {s.relative_to(project_path)}")
+            print(f"unittest found 0 tests; ran {len(scripts)} test script(s) instead.")
+        else:
+            print("[WARN] unittest found 0 tests: nothing was verified.")
     
     # Print output (truncated)
     if result["output"]:

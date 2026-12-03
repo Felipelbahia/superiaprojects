@@ -90,7 +90,13 @@ def detect_project_type(project_path: Path, python_files: list[str] | None = Non
         if targets:
             result["linters"].append({"name": "ruff", "cmd": ["ruff", "check", *targets]})
             if (project_path / "mypy.ini").exists() or (project_path / "pyproject.toml").exists():
-                result["linters"].append({"name": "mypy", "cmd": ["mypy", *targets]})
+                # One mypy run per file: several files with the same module name (testes/*/verificar.py)
+                # make a single run fail with "Duplicate module named ...".
+                if targets == ["."]:
+                    result["linters"].append({"name": "mypy", "cmd": ["mypy", "."]})
+                else:
+                    for target in targets:
+                        result["linters"].append({"name": f"mypy {target}", "cmd": ["mypy", target]})
         else:
             result["note"] = "no Python files touched: ruff and mypy skipped"
     

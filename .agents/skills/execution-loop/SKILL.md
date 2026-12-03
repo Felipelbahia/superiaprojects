@@ -147,6 +147,7 @@ When the loop serves a plan item, name the goal folder `<ID> <Title>` (for examp
 | Grading QA against a rubric written from memory | Rubric = the numbered items from the most recent Espec, verbatim |
 | Creating a new date folder every time you touch an already-running loop | Reuse the existing date+goal folder; only fresh demands get a fresh date |
 | Letting the loop run past 5 cycles unattended | Hard stop at 5, hand off to the human |
+| Another session or loop works in the same repo | `scope_check` compares with the newest plan, which may be theirs. Commit by path (never `git add -A`), check `git status` before each batch, never edit the other loop's files, and expand your `Scope:` only for your own files |
 | Leaving earlier loops uncommitted without expanding `Scope:` | `scope_check.py` compares against the newest plan; expand its `Scope:` or commit each loop before starting the next |
 | Treating a closed loop's 10/10 as covering later additions | Reopen with a new Espec whose rubric names the new material; the old grade stays valid only for the old rubric |
 | Author grades its own documents against its own sources | Mechanical items by script, fidelity items by an independent reviewer; the author only fixes what the table flags |
