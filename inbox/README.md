@@ -16,7 +16,7 @@ ficam fora do git do hub (só este README é versionado).
    tempo: tudo bem, o assunto diferencia. Nunca renumere arquivos existentes.
 2. Escreva para uma IA que nunca viu a sua conversa: caminhos absolutos,
    frases literais como âncora (números de linha mudam), evidência.
-3. Formato:
+3. Formato (nota simples; o modelo completo por tipo está em `docs/modelo-nota-inbox.md`):
    ```markdown
    # NNN — <título>
    Status: na inbox · Aberto em: AAAA-MM-DD · Pedido por: <quem> · Projeto de origem: <nome e caminho>
@@ -34,13 +34,17 @@ ficam fora do git do hub (só este README é versionado).
    ```
 4. Não edite nada fora desta pasta.
 
-## Nota de retomada: `CONTINUAR-NNN-Titulo.md`
+## Tipos de nota e prefixos
 
-Quando a sessão termina com trabalho aberto e o dono não vai continuar agora, o que fica para depois vai para esta pasta como
-`CONTINUAR-NNN-Titulo.md` (contador `CONTINUAR-` próprio, contando `arquivo/`; título curto e legível). Mesmo formato das
-notas acima, escrita para quem nunca viu a conversa: o que falta, o comando ou prompt exato para retomar, caminhos
-absolutos do loop e dos itens relacionados, o que já foi publicado (commits) e as armadilhas encontradas. Não é analisada até o
-dono pedir; ao concluir, `Status: feito em AAAA-MM-DD` e vai para `arquivo/`.
+A regra completa (tabela, qual escolher, nome, contador, origem no nome, isenção) está em
+`/Users/macbookpro/Documents/IA Projects/_Plataforma/0 Padrões/docs/protocolo-inbox.md`; o modelo de nota, com as seções exigidas por tipo, em
+`.../docs/modelo-nota-inbox.md`. Resumo: `NNN-assunto` (pendência ou contribuição), `GERAL-NNN` (aviso do kit),
+`CONTINUAR-NNN-Titulo` (sessão parou com trabalho inacabado), `MELHORIA-NNN-Titulo` (melhoria rápida de algo que existe, cabe numa
+sessão), `FUNCTION-NNN-Titulo` (implementação nova a fazer, loop próprio), `EXECINIT-NNN-Titulo` (pronto e testado, falta a primeira
+execução em dado real). Cada prefixo tem contador próprio, contando `arquivo/`; nenhum outro prefixo. Nota que entra no inbox de **outro**
+projeto leva a origem no nome: `NNN-<origem>-assunto.md`. Quem cria a nota não começa o trabalho nem commita sem pedido. Ao concluir:
+`Status: feito em AAAA-MM-DD` e `mv` para `arquivo/`. Notas abertas antes de 2026-12-03 são isentas do check
+(`python3 .agents/scripts/check_inbox.py .`, só avisa).
 
 ## Revisão (lado do hub)
 

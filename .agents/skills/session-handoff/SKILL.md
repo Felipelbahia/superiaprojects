@@ -76,6 +76,10 @@ status: complete
 
 Guidelines: more information beats less; avoid large code blocks/diffs (prefer `path/to/file.ext:line` references an agent can follow later); be precise about phase/status, not just "in progress."
 
+## When the leftover goes to the inbox instead
+
+A handoff is for work stopped in the middle that the next session continues from this conversation's context. If the owner will not continue now (context full, resumes in another session), the leftover is a `CONTINUAR-` note in the inbox, not a handoff file; a handoff file is for resuming right away. Deferred work the owner will pick up later goes to the project's `inbox/` with the prefix the protocol assigns (`docs/protocolo-inbox.md` in the kit hub; model in `docs/modelo-nota-inbox.md`): code ready and tested, first run pending -> `EXECINIT-NNN-Title`; stopped in the middle, owner resumes in another session -> `CONTINUAR-NNN-Title`; a quick improvement of something that exists, fits one session (one note per point of a retrospective) -> `MELHORIA-NNN-Title`; a new implementation that needs its own Spec -> `FUNCTION-NNN-Title`. Each prefix has its own counter (counting `arquivo/`); never `P`, `SIP-` or other prefixes. Write the note for an agent that never saw the conversation; never start its work or commit it unasked.
+
 ## Resuming from a Handoff
 
 1. Read the handoff file **completely** — no `Read` with limit/offset.

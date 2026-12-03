@@ -15,7 +15,7 @@ FIX = Path(__file__).resolve().parent / "fixtures"
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(CHECK), *args], capture_output=True, text=True)
+    return subprocess.run([sys.executable, str(CHECK), *args], capture_output=True, text=True, check=False)
 
 
 class RealCaseTest(unittest.TestCase):
@@ -68,6 +68,12 @@ class SyntheticTest(unittest.TestCase):
 
     def test_identical_local_rule_passes(self):
         text = "## Local rules\n- Always confirm deletes with the owner before running anything destructive.\n"
+        r = run(self.write("old.md", text), self.write("new.md", text))
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_assembled_file_without_local_rules_section_is_not_junk(self):
+        # a file built by assemble_rules has the numbered kit sections; with no `## Local rules` there is no local text to judge
+        text = "# CLAUDE.md - X\n\n## 1. Project profile\n- Always confirm deletes with the owner before running anything destructive.\n"
         r = run(self.write("old.md", text), self.write("new.md", text))
         self.assertEqual(r.returncode, 0, r.stdout)
 

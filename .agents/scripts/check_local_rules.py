@@ -111,7 +111,10 @@ def index_by_len(generic: set[str]) -> dict:
 
 def local_rules_section(text: str) -> str:
     match = re.search(r"^## Local rules\s*$", text, re.MULTILINE)
-    return text[match.end():] if match else text
+    if match:
+        return text[match.end():]
+    # an assembled file (numbered kit sections) with no `## Local rules` has no local text; an old-model file is all local
+    return "" if re.search(r"^## 1\. Project profile", text, re.MULTILINE) else text
 
 
 def review_text(old_text: str) -> str:

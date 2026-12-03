@@ -15,6 +15,7 @@ Priority Order:
     P1: Lint & Type Check (code quality)
     P1: Env Diff Check (no config, .env, migration or database target in the diff; ALLOW_ENV_DIFF=1 releases)
     P1: Scope Check (the diff stays inside the plan's `Scope:` line; ALLOW_SCOPE_DIFF=1 releases)
+    P1: Inbox Check (inbox notes follow docs/protocolo-inbox.md; warning only)
     P2: Schema Validation (if database exists)
     P3: Test Runner (unit/integration tests; a Node project with an npm script `test:fast` runs only that quick subset, flagged in the output; run the full suite before closing a change)
     P4: UX Audit (psychology laws, accessibility)
@@ -29,12 +30,12 @@ Not applicable (per project):
     an unknown check name or invalid JSON stops the checklist with exit 1.
 """
 
-import json
-import sys
-import subprocess
 import argparse
+import json
+import subprocess
+import sys
 from pathlib import Path
-from typing import List, Tuple, Optional
+
 
 # ANSI colors for terminal output
 class Colors:
@@ -70,6 +71,7 @@ CORE_CHECKS = [
     ("Lint Check", ".agents/skills/lint-and-validate/scripts/lint_runner.py", True),
     ("Env Diff Check", ".agents/scripts/env_diff_check.py", True),
     ("Scope Check", ".agents/scripts/scope_check.py", False),
+    ("Inbox Check", ".agents/scripts/check_inbox.py", False),
     ("Schema Validation", ".agents/skills/database-design/scripts/schema_validator.py", False),
     ("Test Runner", ".agents/skills/testing-patterns/scripts/test_runner.py", False),
     ("UX Audit", ".agents/skills/frontend-design/scripts/ux_audit.py", False),
@@ -118,7 +120,7 @@ def check_script_exists(script_path: Path) -> bool:
     """Check if script file exists"""
     return script_path.exists() and script_path.is_file()
 
-def run_script(name: str, script_path: Path, project_path: str, url: Optional[str] = None) -> dict:
+def run_script(name: str, script_path: Path, project_path: str, url: str | None = None) -> dict:
     """
     Run a validation script and capture results
     
@@ -142,6 +144,7 @@ def run_script(name: str, script_path: Path, project_path: str, url: Optional[st
             cmd,
             capture_output=True,
             text=True,
+            check=False,
             timeout=300  # 5 minute timeout
         )
         
@@ -166,13 +169,13 @@ def run_script(name: str, script_path: Path, project_path: str, url: Optional[st
         print_error(f"{name}: TIMEOUT (>5 minutes)")
         return {"name": name, "passed": False, "output": "", "error": "Timeout", "skipped": False}
     
-    except Exception as e:
-        print_error(f"{name}: ERROR - {str(e)}")
+    except Exception as e:  # noqa: BLE001 - any failure of a check script is reported as a failed check, never crashes the checklist
+        print_error(f"{name}: ERROR - {e!s}")
         return {"name": name, "passed": False, "output": "", "error": str(e), "skipped": False}
 
 LAUNCH_SKILL_DIR = ".agents/skills/launch-readiness/scripts"
 
-def run_launch_check(name: str, script_path: Path, script_args: List[str]) -> dict:
+def run_launch_check(name: str, script_path: Path, script_args: list[str]) -> dict:
     """Run an opt-in launch-readiness script (own CLI, not the project-path convention)."""
     if not check_script_exists(script_path):
         print_warning(f"{name}: Script not found, skipping")
@@ -181,14 +184,14 @@ def run_launch_check(name: str, script_path: Path, script_args: List[str]) -> di
     print_step(f"Running: {name}")
     result = subprocess.run(
         [sys.executable, "-I", str(script_path), *script_args],
-        capture_output=True, text=True, timeout=120
+        capture_output=True, text=True, check=False, timeout=120
     )
     print(result.stdout)
     passed = result.returncode == 0
     (print_success if passed else print_error)(f"{name}: {'PASSED' if passed else 'FAILED'}")
     return {"name": name, "passed": passed, "output": result.stdout, "skipped": False}
 
-def print_summary(results: List[dict]):
+def print_summary(results: list[dict]):
     """Print final summary report"""
     print_header("📊 CHECKLIST SUMMARY")
     
