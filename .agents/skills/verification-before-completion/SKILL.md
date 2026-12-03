@@ -126,3 +126,11 @@ Skip any step = lying, not verifying
 - Paraphrases and synonyms
 - Implications of success
 - ANY communication suggesting completion/correctness
+
+## Comparing two versions of a piece (benchmarks)
+
+Four locks, from a real copy benchmark where the evaluator scored one piece by a simple ratio (41/56) and the other by a weighted average (60/40):
+1. **Normalize first:** convert both pieces to the same plain format (e.g. `.txt`, one sentence per line, no timestamps, headings, blockquotes or metadata) before evaluating.
+2. **Two axes:** Axis 1 = textual/logical core (0-100%); Axis 2 = external layer (visual tags etc.), `N/A` when absent in either piece. An `N/A` never subtracts from Axis 1.
+3. **One locked formula per evaluator** for Axis 1, identical for every piece compared; complementary indicators are reported apart.
+4. **Clean Return:** subagents write heavy artifacts to disk and return only a one-line status, the file path, measured metrics and 3-5 bullets (never raw text or dumps).

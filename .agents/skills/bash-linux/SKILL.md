@@ -198,4 +198,16 @@ trap cleanup EXIT
 
 ---
 
+## macOS / zsh pitfalls (each cost real time)
+
+| Pitfall | What happens | Avoid |
+|---|---|---|
+| `pkill -f "<text>"` | also kills the `zsh -c` running your chain (its command line has the text), so the rest of the chain never runs | find the Python PID (`ps aux \| grep "[P]ython -m ..."`) and kill only it |
+| `pgrep -f` in a wait loop | matches the loop's own `zsh -c`, the loop never ends | `pgrep -f "[P]ython -m x"` (the bracket stops the self-match) |
+| `timeout` | does not exist on macOS | `gtimeout` (coreutils) or a `sleep` loop |
+| multi-word variable in zsh | not split into arguments | `bash -c` or `${=var}` |
+| `CERTIFICATE_VERIFY_FAILED` on some hosts only | python.org's Python lacks the root, `curl` works (uses the keychain) | export keychain roots to a PEM (`security find-certificate -a -p <keychains>`) and set `SSL_CERT_FILE`, or run `Install Certificates.command`; **never** disable verification |
+| stale "open" cache | a posting closed between collection and check | clear the cache before the final check; 24 h validity |
+| background tasks in long sessions | monitors left orphaned after the session | monitors with a max `timeout` and an `until` exit; check `ps` at the end |
+
 > **Remember:** Bash is text-based. Use `&&` for success chains, `set -e` for safety, and quote your variables!

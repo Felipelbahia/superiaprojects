@@ -2,8 +2,8 @@
 
 > Índice central de todas as Skills, Workflows e Agentes da Plataforma (0 Padrões + 0 Mkt)
 
-**Total Geral:** `696` recursos | **Skills:** `319` | **Workflows:** `225` | **Agentes:** `152`
-**Fontes Integradas:** `0 Mkt` (256) · `0 Padrões` (440)
+**Total Geral:** `704` recursos | **Skills:** `327` | **Workflows:** `225` | **Agentes:** `152`
+**Fontes Integradas:** `0 Mkt` (262) · `0 Padrões` (442)
 
 ---
 
@@ -30,10 +30,10 @@ Estes recursos regem os processos de desenvolvimento, resolução de skills e go
   - [Engenharia de Prompts & Avaliação de LLMs](#engenharia-de-prompts--avaliação-de-llms) (`5`)
   - [Modelos de IA & Machine Learning](#modelos-de-ia--machine-learning) (`4`)
   - [Pipelines de Dados & Transformação](#pipelines-de-dados--transformação) (`2`)
-- [Arquitetura de Software & Engenharia](#arquitetura-de-software--engenharia) (`39` recursos)
-  - [Padrões Arquiteturais & Boas Práticas](#padrões-arquiteturais--boas-práticas) (`39`)
-- [Backend & APIs](#backend--apis) (`21` recursos)
-  - [Design & Integração de APIs (REST / GraphQL)](#design--integração-de-apis-rest--graphql) (`12`)
+- [Arquitetura de Software & Engenharia](#arquitetura-de-software--engenharia) (`40` recursos)
+  - [Padrões Arquiteturais & Boas Práticas](#padrões-arquiteturais--boas-práticas) (`40`)
+- [Backend & APIs](#backend--apis) (`22` recursos)
+  - [Design & Integração de APIs (REST / GraphQL)](#design--integração-de-apis-rest--graphql) (`13`)
   - [Node.js, Go & Microsserviços](#nodejs-go--microsserviços) (`2`)
   - [Python & Backends de Alta Performance](#python--backends-de-alta-performance) (`5`)
   - [Serviços de Autenticação & Pagamentos](#serviços-de-autenticação--pagamentos) (`2`)
@@ -118,7 +118,7 @@ Estes recursos regem os processos de desenvolvimento, resolução de skills e go
   - [Visual Direction](#visual-direction) (`1`)
   - [Visual Style](#visual-style) (`1`)
   - [Voice Messaging](#voice-messaging) (`1`)
-- [conteudo (Produção de Conteúdo)](#conteudo-produção-de-conteúdo) (`22` recursos)
+- [conteudo (Produção de Conteúdo)](#conteudo-produção-de-conteúdo) (`23` recursos)
   - [Aprovacao](#aprovacao) (`1`)
   - [Brainstorm](#brainstorm) (`1`)
   - [Briefing](#briefing) (`2`)
@@ -126,6 +126,7 @@ Estes recursos regem os processos de desenvolvimento, resolução de skills e go
   - [Criacao Multiformato](#criacao-multiformato) (`1`)
   - [Escrita Colaborativa](#escrita-colaborativa) (`1`)
   - [Estrategia](#estrategia) (`2`)
+  - [Ideias Video Curto](#ideias-video-curto) (`1`)
   - [Kit De Podcast](#kit-de-podcast) (`1`)
   - [Linha De Producao](#linha-de-producao) (`1`)
   - [Pesquisa](#pesquisa) (`2`)
@@ -135,9 +136,10 @@ Estes recursos regem os processos de desenvolvimento, resolução de skills e go
   - [Sinais Fracos](#sinais-fracos) (`1`)
   - [Temas E Plugins](#temas-e-plugins) (`1`)
   - [Tendencias](#tendencias) (`2`)
-- [copy (Copywriting & Conversão)](#copy-copywriting--conversão) (`15` recursos)
+- [copy (Copywriting & Conversão)](#copy-copywriting--conversão) (`16` recursos)
   - [Avaliacao De Hook](#avaliacao-de-hook) (`1`)
   - [Conversao](#conversao) (`1`)
+  - [Discurso Motivacional](#discurso-motivacional) (`1`)
   - [Hook De Video](#hook-de-video) (`1`)
   - [Hooks Video Curto](#hooks-video-curto) (`1`)
   - [Landing Page](#landing-page) (`2`)
@@ -283,7 +285,7 @@ Estes recursos regem os processos de desenvolvimento, resolução de skills e go
   - [React Composicao](#react-composicao) (`1`)
   - [React Desempenho](#react-desempenho) (`1`)
   - [Tailwind Design System](#tailwind-design-system) (`1`)
-- [social (Mídias Sociais)](#social-mídias-sociais) (`17` recursos)
+- [social (Mídias Sociais)](#social-mídias-sociais) (`21` recursos)
   - [Analise De Desempenho](#analise-de-desempenho) (`1`)
   - [Calendario E Distribuicao](#calendario-e-distribuicao) (`1`)
   - [Carrossel](#carrossel) (`1`)
@@ -293,13 +295,17 @@ Estes recursos regem os processos de desenvolvimento, resolução de skills e go
   - [Direcao De Arte Ia](#direcao-de-arte-ia) (`1`)
   - [Estrategia](#estrategia) (`1`)
   - [Instagram Api](#instagram-api) (`1`)
+  - [Instagram Reels](#instagram-reels) (`1`)
+  - [Legendas E Ctas](#legendas-e-ctas) (`1`)
   - [Leitura De Post Twitter](#leitura-de-post-twitter) (`1`)
   - [Linkedin](#linkedin) (`1`)
   - [Otimizacao De Post Linkedin](#otimizacao-de-post-linkedin) (`1`)
   - [Otimizacao De Titulo De Video](#otimizacao-de-titulo-de-video) (`1`)
   - [Seo De Youtube](#seo-de-youtube) (`1`)
+  - [Tiktok](#tiktok) (`1`)
   - [Transcricao De Youtube](#transcricao-de-youtube) (`1`)
   - [Youtube Para Notas](#youtube-para-notas) (`2`)
+  - [Youtube Shorts](#youtube-shorts) (`1`)
 - [vendas (Vendas B2B & Prospecção)](#vendas-vendas-b2b--prospecção) (`14` recursos)
   - [Cold Email](#cold-email) (`2`)
   - [Cold Email Multicanal](#cold-email-multicanal) (`1`)
@@ -349,7 +355,7 @@ Total de recursos nesta macro-área: `11`
 
 ## <a id="arquitetura-de-software--engenharia"></a>Arquitetura de Software & Engenharia
 
-Total de recursos nesta macro-área: `39`
+Total de recursos nesta macro-área: `40`
 
 ### <a id="padrões-arquiteturais--boas-práticas"></a>Padrões Arquiteturais & Boas Práticas
 
@@ -365,6 +371,7 @@ Total de recursos nesta macro-área: `39`
 | <a id="powershell-windows"></a>**`powershell-windows`** | `Skill` | `0 Padrões` | Padrões do Windows do PowerShell. Armadilhas críticas, sintaxe do operador, tratamento de erros. |
 | <a id="rust-async-patterns"></a>**`rust-async-patterns`** | `Skill` | `0 Padrões` | Domine a programação assíncrona Rust com Tokio, características assíncronas, tratamento de erros e padrões simultâneos. Use ao criar aplicativos Rust assíncronos, implementar sistemas simultâneos ou depurar código assíncrono. |
 | <a id="shellcheck-configuration"></a>**`shellcheck-configuration`** | `Skill` | `0 Padrões` | Domine a configuração e o uso da análise estática do ShellCheck para qualidade de script de shell. Use ao configurar a infraestrutura de linting, corrigir problemas de código ou garantir a portabilidade de scripts. |
+| <a id="sip-video"></a>**`sip-video`** | `Skill` | `0 Padrões` | Use whenever the current task involves video (editing, cutting, viral clips, motion graphics, Remotion/HyperFrames, scripts for video, audio/voice/SFX, AI video or image generation, pipelines, playbooks) but the active project has no local video skills — i.e. any project other than "SIP - Vídeo" (Edição de Vídeo com IA) itself. Routes the task to the central video knowledge hub instead of improvising from general knowledge. Also use when the user asks "existe algo de vídeo pra isso", "tem skill de edição no hub", "consulta o SIP - Vídeo". Este stub existe para que IAs que não leem `.claude/skills/` (Google Antigravity/Gemini, Cursor) ainda encontrem este nome pela busca por nome das regras (`CLAUDE.md`/`AGENTS.md`) — nos projetos que instalaram este SIP, o Claude Code já o acha em `.claude/skills/sip-video`. |
 | <a id="slo-implementation"></a>**`slo-implementation`** | `Skill` | `0 Padrões` | Defina e implemente Indicadores de Nível de Serviço (SLIs) e Objetivos de Nível de Serviço (SLOs) com orçamentos de erros e alertas. Use ao estabelecer metas de confiabilidade, implementar práticas de SRE ou medir o desempenho do serviço. |
 | <a id="code-explain"></a>**`/code-explain`** | `Workflow` | `0 Padrões` | Explicação e análise de código |
 | <a id="code-migrate"></a>**`/code-migrate`** | `Workflow` | `0 Padrões` | Assistente de migração de código |
@@ -399,13 +406,14 @@ Total de recursos nesta macro-área: `39`
 
 ## <a id="backend--apis"></a>Backend & APIs
 
-Total de recursos nesta macro-área: `21`
+Total de recursos nesta macro-área: `22`
 
 ### <a id="design--integração-de-apis-rest--graphql"></a>Design & Integração de APIs (REST / GraphQL)
 
 | Recurso | Tipo | Origem | Descrição e Aplicação |
 | :--- | :--- | :--- | :--- |
 | <a id="claude-code-review"></a>**`claude-code-review`** | `Skill` | `0 Padrões` | Use ao configurar, ajustar ou executar o Claude Code Review (revisão gerenciada do GitHub PR, REVIEW.md, @claude review) ou o comando local /code-review, quando as descobertas da revisão são barulhentas, ausentes ou caras, ou ao restringir mesclagens na gravidade da revisão automatizada. Também para revisão de PR automatizada e solicitações de ultrareview. |
+| <a id="conferencia-por-amostra"></a>**`conferencia-por-amostra`** | `Skill` | `0 Padrões` | Use ao entregar dados provenientes de scraping ou de uma API (tabela, planilha, relatório) e antes de dizer "concluído", quando os testes de unidade forem aprovados, mas os dados ainda puderem discordar das páginas reais ou quando um controle de qualidade do loop de execução avaliar uma entrega de dados. |
 | <a id="github-publisher"></a>**`github-publisher`** | `Skill` | `0 Padrões` | Use quando o usuário solicitar para publicar, fazer upload ou enviar uma pasta local ou projeto para o GitHub pela primeira vez, criar um novo repositório GitHub a partir de código existente, ou "subir o projeto pro GitHub" / "criar repositório", e quando um repositório estiver prestes a ser compartilhado (tornado público, um colaborador adicionado, o link enviado para alguém) - inclusive quando disserem que já está limpo ou que estão com pressa. |
 | <a id="launch-readiness"></a>**`launch-readiness`** | `Skill` | `0 Padrões` | Use quando um aplicativo ou site construído com IA está prestes a ser publicado ou lançado, ou o usuário solicita uma verificação de pré-lançamento, go-live ou "antes de lançamento" além da segurança do código - capacidade de entrega de e-mail, envio de loja de aplicativos, risco de chatbot, kill switch e limites de gastos, links quebrados, exposição legal e de privacidade. |
 | <a id="openapi-spec-generation"></a>**`openapi-spec-generation`** | `Skill` | `0 Padrões` | Gere e mantenha especificações OpenAPI 3.1 a partir de código, especificações de design inicial e padrões de validação. Use ao criar documentação de API, gerar SDKs ou garantir a conformidade do contrato de API. |
@@ -571,7 +579,7 @@ Total de recursos nesta macro-área: `212`
 | <a id="architecture"></a>**`architecture`** | `Skill` | `0 Padrões` | Estrutura de tomada de decisão arquitetônica. Análise de requisitos, avaliação de trade-off, documentação ADR. Use ao tomar decisões de arquitetura ou analisar o design do sistema. |
 | <a id="architecture-decision-records"></a>**`architecture-decision-records`** | `Skill` | `0 Padrões` | Escreva e mantenha registros de decisões de arquitetura (ADRs) seguindo as melhores práticas para documentação de decisões técnicas. Use ao documentar decisões técnicas significativas, revisar escolhas arquitetônicas anteriores ou estabelecer processos de decisão. |
 | <a id="architecture-patterns"></a>**`architecture-patterns`** | `Skill` | `0 Padrões` | Implemente padrões comprovados de arquitetura de back-end, incluindo Arquitetura Limpa, Arquitetura Hexagonal e Design Orientado a Domínio. Use ao arquitetar sistemas back-end complexos ou refatorar aplicativos existentes para melhor manutenção. |
-| <a id="auditing-memory-usage"></a>**`auditing-memory-usage`** | `Skill` | `0 Padrões` | Use quando o proprietário disser que o Mac ou um aplicativo parece pesado, lento ou com muita memória, a memória swap ou compactada está alta após horas de uso do IDE, processos órfãos de Antigravity, Gemini, Claude, Kilo ou codex se acumulam, a memória continua crescendo ou pede para verificar o código de um projeto em busca de vazamentos de memória ou uso desnecessário de memória. |
+| <a id="auditing-memory-usage"></a>**`auditing-memory-usage`** | `Skill` | `0 Padrões` | Use quando o proprietário solicitar uma "varredura" (varredura) ou auditoria da memória do Mac, ou disser que o Mac ou um aplicativo parece pesado, lento ou com muita memória, a memória swap ou compactada está alta após horas de uso do IDE, processos órfãos de Antigravity, Gemini, Claude, Kilo ou codex se acumulam, a memória continua crescendo ou pede para verificar o código de um projeto em busca de vazamentos de memória ou uso desnecessário de memória. |
 | <a id="auth-implementation-patterns"></a>**`auth-implementation-patterns`** | `Skill` | `0 Padrões` | Padrões mestres de autenticação e autorização, incluindo JWT, OAuth2, gerenciamento de sessão e RBAC para criar sistemas de controle de acesso seguros e escaláveis. Use ao implementar sistemas de autenticação, proteger APIs ou depurar problemas de segurança. |
 | <a id="backtesting-frameworks"></a>**`backtesting-frameworks`** | `Skill` | `0 Padrões` | Crie sistemas robustos de backtesting para estratégias de negociação com tratamento adequado de viés de antecipação, viés de sobrevivência e custos de transação. Use ao desenvolver algoritmos de negociação, validar estratégias ou construir infraestrutura de backtesting. |
 | <a id="bash-linux"></a>**`bash-linux`** | `Skill` | `0 Padrões` | Padrões de terminal Bash/Linux. Comandos críticos, tubulação, tratamento de erros, scripts. Use ao trabalhar em sistemas macOS ou Linux. |
@@ -1277,7 +1285,7 @@ Total de recursos nesta macro-área: `12`
 
 ## <a id="conteudo-produção-de-conteúdo"></a>conteudo (Produção de Conteúdo)
 
-Total de recursos nesta macro-área: `22`
+Total de recursos nesta macro-área: `23`
 
 ### <a id="aprovacao"></a>Aprovacao
 
@@ -1322,6 +1330,12 @@ Total de recursos nesta macro-área: `22`
 | :--- | :--- | :--- | :--- |
 | <a id="conteudo-estrategia"></a>**`conteudo-estrategia`** | `Skill` | `0 Mkt` | Use para planejar o conteúdo de uma marca: estratégia e playbook, pilares editoriais, calendário editorial, formatos, distribuição, geração de ideias a partir do posicionamento, análise de lacunas de conteúdo contra concorrentes e guia de estilo. Gatilhos: \"teia de conteúdo\", \"webfluence\", \"isca digital\", \"lead magnet\", \"estratégia de conteúdo\", \"calendário editorial\", \"pilares de conteúdo\", \"ideias de conteúdo\", \"onde distribuir\", \"lacuna de conteúdo\", \"guia de estilo\". NÃO use para reaproveitar um conteúdo em vários formatos (use conteudo-reaproveitamento), para pesquisa de palavras-chave (use seo-palavras-chave), para a campanha completa (use revenue-campanhas) nem para tendências de redes (use conteudo-tendencias). |
 | <a id="conteudo-estrategia"></a>**`/conteudo-estrategia`** | `Workflow` | `0 Mkt` | Teia de conteúdo que prepara a venda (conteúdo, VSL, oferta): diagnostica por que há tráfego e não há venda, e onde falta conexão entre os conteúdos. Não é sobre site nem design de página. Use para: oferta enviada direto para tráfego frio, abertura alta sem cliques, VSL assistido sem compra. |
+
+### <a id="ideias-video-curto"></a>Ideias Video Curto
+
+| Recurso | Tipo | Origem | Descrição e Aplicação |
+| :--- | :--- | :--- | :--- |
+| <a id="conteudo-ideias-video-curto"></a>**`conteudo-ideias-video-curto`** | `Skill` | `0 Mkt` | Gere ideias de vídeos curtos em volume e elimine o problema da página em branco de vez. Use sempre que alguém disser que travou nas ideias, pedir 20 ideias de TikTok, Reels ou YouTube Shorts para o seu nicho, quiser um brainstorm de conteúdo, precisar montar um sistema de pilares de conteúdo ou matriz de conteúdo, quiser transformar uma ideia em 5 ângulos, perguntar o que postar esta semana ou buscar um fluxo real de geração de ideias em vez de encarar um app de notas. Aplica os sistemas que criadores prolíficos realmente usam: pilares, mining (comentários, Reddit, autocomplete de busca, outliers de concorrentes), repurposing e equilíbrio evergreen vs trend. Orientação baseada em padrões reais de ideação para vídeos curtos; o objetivo é nunca ficar sem ideias (viralização não é garantida). NÃO use para escrever hooks palavra por palavra (use copy-hooks-video-curto), roteirizar retenção (use script-roteiro-retencao), escrever legendas/CTAs (use social-legendas-e-ctas) ou otimizar algoritmos específicos de plataforma (use social-tiktok, social-instagram-reels ou social-youtube-shorts). |
 
 ### <a id="kit-de-podcast"></a>Kit De Podcast
 
@@ -1385,7 +1399,7 @@ Total de recursos nesta macro-área: `22`
 
 ## <a id="copy-copywriting--conversão"></a>copy (Copywriting & Conversão)
 
-Total de recursos nesta macro-área: `15`
+Total de recursos nesta macro-área: `16`
 
 ### <a id="avaliacao-de-hook"></a>Avaliacao De Hook
 
@@ -1398,6 +1412,12 @@ Total de recursos nesta macro-área: `15`
 | Recurso | Tipo | Origem | Descrição e Aplicação |
 | :--- | :--- | :--- | :--- |
 | <a id="copy-conversao"></a>**`copy-conversao`** | `Skill` | `0 Mkt` | Enterprise conversion copywriting, direct response methodologies, sales letters, CTA optimization, buyer psychology, and persuasion architecture based on Eugene Schwartz, Dan Kennedy, Gary Halbert, Donald Miller (StoryBrand), and Robert Cialdini. NÃO use para aplicar o método de um livro específico (use copy-metodos-classicos), para posicionamento e pesquisa de voz do cliente de SaaS (use copy-saas), para arquitetura de landing page seção a seção e auditoria de CRO (use copy-landing-page) nem para roteiro de VSL (use copy-vsl). |
+
+### <a id="discurso-motivacional"></a>Discurso Motivacional
+
+| Recurso | Tipo | Origem | Descrição e Aplicação |
+| :--- | :--- | :--- | :--- |
+| <a id="copy-discurso-motivacional"></a>**`copy-discurso-motivacional`** | `Skill` | `0 Mkt` | Use when roteirizar, estruturar ou revisar discursos motivacionais para vídeo curto (TikTok, Reels, Shorts de 60 a 90s) ou falas de inspiração: organizar ideias soltas em frameworks de oratória (Monroe, Contraste de Nancy Duarte, Círculo Dourado, Jornada do Herói, Passado-Presente-Futuro), aplicar gatilhos emocionais por emoção específica (Coragem, Empatia, Indignação, Esperança, Admiração, Identidade, Urgência) e marcar pausas, tom de voz e texto na tela. NÃO use para VSL de venda (use copy-vsl), roteiro jornalístico (use roteiro-tiktok-60s-noticia) nem copy comercial (use copy-conversao). |
 
 ### <a id="hook-de-video"></a>Hook De Video
 
@@ -2293,7 +2313,7 @@ Total de recursos nesta macro-área: `14`
 
 ## <a id="social-mídias-sociais"></a>social (Mídias Sociais)
 
-Total de recursos nesta macro-área: `17`
+Total de recursos nesta macro-área: `21`
 
 ### <a id="analise-de-desempenho"></a>Analise De Desempenho
 
@@ -2349,6 +2369,18 @@ Total de recursos nesta macro-área: `17`
 | :--- | :--- | :--- | :--- |
 | <a id="social-instagram-api"></a>**`/social-instagram-api`** | `Workflow` | `0 Mkt` | Integração da API Instagram Graph via curl. Use esta habilidade para buscar e publicar mídia do Instagram. |
 
+### <a id="instagram-reels"></a>Instagram Reels
+
+| Recurso | Tipo | Origem | Descrição e Aplicação |
+| :--- | :--- | :--- | :--- |
+| <a id="social-instagram-reels"></a>**`social-instagram-reels`** | `Skill` | `0 Mkt` | Planeje, roteirize e diagnostique Instagram Reels para ganhar alcance em público frio. Use sempre que alguém pedir um roteiro ou hook para um Reel específico, estiver investigando por que um Reel flopou, quiser saber se vale testar um rascunho com Trial Reels antes de publicar no feed, ou precisar de uma legenda otimizada para o algoritmo pós-hashtag do Instagram. NÃO use para TikTok (use social-tiktok), YouTube Shorts (use social-youtube-shorts) ou carrosséis/posts estáticos. Baseado na hierarquia de sinais declarada publicamente por Mosseri (watch time, sends per reach, likes per reach), no ciclo de teste e publicação dos Trial Reels, nas Diretrizes de Conteúdo Original e janela de recuperação de 30 dias, no app Edits e nas métricas do Reels Insights (skip rate, share rate, seguidores a partir deste post). Orientação baseada em padrões, sem promessa de viralização. |
+
+### <a id="legendas-e-ctas"></a>Legendas E Ctas
+
+| Recurso | Tipo | Origem | Descrição e Aplicação |
+| :--- | :--- | :--- | :--- |
+| <a id="social-legendas-e-ctas"></a>**`social-legendas-e-ctas`** | `Skill` | `0 Mkt` | Escreve legendas (captions), texto na tela (on-screen text), hashtags, CTAs e comentários fixados (pinned comments) para vídeos curtos que geram salvamentos e envios sem cair em penalidades de engagement bait. Use quando alguém pedir uma legenda viral, legenda para Instagram, TikTok ou Shorts, quiser corrigir um CTA fraco, perguntar sobre estratégia de hashtags, precisar definir o comentário fixado ideal ou quiser checar se o texto está com cara de engagement bait. NÃO use para criar o roteiro completo do vídeo (use script-roteiro-retencao), gerar ideias de pauta (use conteudo-ideias-video-curto) ou escrever apenas o hook de abertura (use copy-hooks-video-curto). |
+
 ### <a id="leitura-de-post-twitter"></a>Leitura De Post Twitter
 
 | Recurso | Tipo | Origem | Descrição e Aplicação |
@@ -2379,6 +2411,12 @@ Total de recursos nesta macro-área: `17`
 | :--- | :--- | :--- | :--- |
 | <a id="social-seo-de-youtube"></a>**`/social-seo-de-youtube`** | `Workflow` | `0 Mkt` | Otimize vídeos do YouTube para pesquisa e descoberta. Gera títulos, descrições, tags, hashtags e capítulos otimizados para SEO. Inclui pesquisa de palavras-chave e análise de concorrentes. Use ao publicar vídeos, melhorar a descoberta ou otimizar conteúdo existente. |
 
+### <a id="tiktok"></a>Tiktok
+
+| Recurso | Tipo | Origem | Descrição e Aplicação |
+| :--- | :--- | :--- | :--- |
+| <a id="social-tiktok"></a>**`social-tiktok`** | `Skill` | `0 Mkt` | Escreva um roteiro de TikTok, um hook para TikTok ou uma ideia de vídeo pensada para como a FYP realmente ranqueia conteúdo. Use quando alguém pedir um hook de TikTok para X, quiser adaptar um roteiro para o formato TikTok, perguntar se um clipe funciona melhor como TikTok ou Reel, quiser melhorar um rascunho de vídeo para TikTok ou quiser saber quais trends vale aproveitar na semana. Cobre os sinais do algoritmo do TikTok (interações do usuário, informações do vídeo, dispositivo e conta), matemática de taxa de conclusão por duração, janela de áudios em alta, duets, stitches, ritmo para TikTok Shop e regras de declaração de IA. NÃO use para Instagram Reels (use social-instagram-reels), YouTube Shorts (use social-youtube-shorts), redação isolada de legendas e CTAs (use social-legendas-e-ctas) ou brainstorming amplo de ideias (use conteudo-ideias-video-curto). |
+
 ### <a id="transcricao-de-youtube"></a>Transcricao De Youtube
 
 | Recurso | Tipo | Origem | Descrição e Aplicação |
@@ -2391,6 +2429,12 @@ Total de recursos nesta macro-área: `17`
 | :--- | :--- | :--- | :--- |
 | <a id="social-youtube-para-notas"></a>**`social-youtube-para-notas`** | `Skill` | `0 Mkt` | Processe vídeos do YouTube em notas resumidas da Obsidian. Use quando receber um URL do YouTube para resumir, extrair insights ou transformar vídeos em notas. Aciona "resumir este vídeo", "processar este YouTube", "sobre o que é este vídeo" ou qualquer URL do YouTube compartilhado para processamento. |
 | <a id="social-youtube-para-notas"></a>**`/social-youtube-para-notas`** | `Workflow` | `0 Mkt` | Processe vídeos do YouTube em notas resumidas da Obsidian. Use quando dado |
+
+### <a id="youtube-shorts"></a>Youtube Shorts
+
+| Recurso | Tipo | Origem | Descrição e Aplicação |
+| :--- | :--- | :--- | :--- |
+| <a id="social-youtube-shorts"></a>**`social-youtube-shorts`** | `Skill` | `0 Mkt` | Escreva e diagnostique YouTube Shorts que seguram a atenção no Shorts Feed e direcionam espectadores para seus vídeos longos (long-form). Use quando alguém pedir um roteiro de Shorts, um hook de Shorts calibrado para VVSA e os primeiros 3 segundos, uma correção para um Short que flopou, uma avaliação sobre linkar um Short a um vídeo longo, ou um plano para construir o funil de Shorts para long-form do canal. Cobre o que o algoritmo do YouTube Shorts recompensa (já que o Shorts Feed roda separado do long-form), como a retenção de Shorts é medida e as escolhas estratégicas que movem o RPM (divisão de música licenciada, matemática do Creator Pool, Engaged Views). NÃO use para TikTok (use `social-tiktok`), Instagram Reels (use `social-instagram-reels`), craft de hooks multiplataforma (use `copy-hooks-video-curto`) ou roteiros longos de YouTube. |
 
 ---
 
