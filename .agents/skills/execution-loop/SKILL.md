@@ -69,7 +69,7 @@ Phase names, in order: `Brainstorm` → `Espec` → `Plan` → `Execução` → 
 
 ## Context per phase
 
-Whoever evaluates or improves works in a **fresh subagent that never saw the conversation**, so the main session stays small and the grade is not shaped by what the author meant. Every loop, every item, session model (never below `sonnet`); contract: `independent-review.md`.
+Whoever evaluates or improves works in a **fresh subagent that never saw the conversation**, so the main session stays small and the grade is not shaped by what the author meant. Only the writing of Execução runs on Haiku; every other phase and subagent runs on the session model. Contract: `independent-review.md`.
 
 | Phase | Who runs it | Receives | Returns |
 |---|---|---|---|
@@ -109,7 +109,7 @@ Tipo: <código | conteúdo | dados | automação | skill/regras>
 
 **Data deliverables (scraped or API data):** the item is "new stratified sample of ≥ 30 rows with divergence ≤ X%", X agreed in the Brainstorm, never "0 contradictions"; record the rate per round; a waived measurement is "não medido", never 10. Procedure and prompt: skill `conferencia-por-amostra`; run the hub `checklist.py` at every code cycle.
 
-**Who grades:** the author never grades own work. Every item is graded by the fresh QA reviewer of `independent-review.md` (model per *Context per phase*), who also reports findings beyond the rubric. *Mechanical items* are graded by a script or test re-run every cycle (skill `deliverable-verification`, never written from scratch), and the reviewer quotes its output. *Fidelity items* are graded from the reviewer's claim table (≥ 8 claims per document, absences included; any CONTRADICTED claim fails the item; no table = not graded). A CONTRADICTED claim a script can check becomes a new check, so the same error never needs a reviewer again.
+**Who grades:** the author never grades own work. Every item is graded by the fresh QA reviewer of `independent-review.md`, who also reports findings beyond the rubric. *Mechanical items* are graded by a script or test re-run every cycle (skill `deliverable-verification`, never written from scratch), and the reviewer quotes its output. *Fidelity items* are graded from the reviewer's claim table (≥ 8 claims per document, absences included; any CONTRADICTED claim fails the item; no table = not graded). A CONTRADICTED claim a script can check becomes a new check, so the same error never needs a reviewer again.
 
 **Delta (cycle 2 onward):** the new Espec exists only to fix what the QA failed. It is one table, `| Item | Causa | Correção | Teste que prova |`, one row per failing item: the cause cites the section of `NN Debug.md` (path, not a copy), the correction says what changes, the test is the command that turns the item to 10. It never restates the problem, the requirements or the passing items (they stay "unchanged since `NN QA.md`, grade 10"); a decision enters only when a correction needs it. The table is the plan: no separate Plan file in these cycles. The next QA re-runs every automated check (full suite, `verify.py`, the tests written in earlier cycles) and grades the failing items plus any item whose files appear in the cycle's diff; the other items are not re-graded and keep their grade, unless one of their checks turns red: that is a regression, the item loses its 10 and the finding is `bloqueia`. For fidelity items it re-checks only the changed sections plus every claim flagged before. Items graded by reading have no check, so a regression there is caught only when their files are in the diff: a known limit.
 
@@ -129,7 +129,7 @@ Tipo: <código | conteúdo | dados | automação | skill/regras>
 
 Loop-specific points (details, retry cap and skip conditions live in the skill):
 - The briefing copies the Espec rubric items and the user's requirements **verbatim**; before leaving Execução, compare the subagent reports against the full rubric list.
-- QA is never done by the writer. Debug: a fresh investigator (session model) diagnoses, a cheap subagent applies the fix.
+- QA is never done by the writer. Debug: a fresh investigator diagnoses, a cheap subagent applies the fix.
 - The Execução log records which items went to which subagent/model.
 - Skip the delegation when the user says "sem Haiku" / "faça direto", or per the skill's "Do NOT delegate" list.
 

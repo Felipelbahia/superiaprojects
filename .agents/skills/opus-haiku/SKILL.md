@@ -24,9 +24,9 @@ Do NOT delegate:
 - The main model is already the cheap one.
 - A 1-2 line edit (the briefing costs more than doing it).
 - Open-ended investigation, unknown-cause debugging, architecture or design decisions, ambiguous requirements.
-- Shared integrations, auth, secrets, data migrations and anything hard to undo: keep on the strong model (or at most `sonnet`).
+- Shared integrations, auth, secrets, data migrations and anything hard to undo: keep on the session model.
 - The user says "sem Haiku" / "faça direto".
-- Reading images or documents to produce findings, or reviewing someone's work: session model, never below `sonnet` (see `execution-loop`, "Who grades" and "Reader subagents").
+- Reading images or documents to produce findings, or reviewing someone's work: session model (see `execution-loop`, "Context per phase").
 
 ## Core Pattern
 
@@ -34,8 +34,8 @@ Do NOT delegate:
 2. **Spawn** each as a `general-purpose` subagent and **pass `model: "haiku"` on every call**. Without it the subagent inherits the main model and the saving disappears.
 3. **Brief literally.** Copy the user's requirements (and, in the loop, the Espec rubric items) verbatim, never a summary. Add: files involved, what NOT to touch, how to verify (build/test), and ask for a short report: what changed, which files, what is pending or failed.
 4. **Check before moving on.** Compare the reports against the full original requirement list; anything unaccounted for goes back to the subagent.
-5. **Review in a fresh subagent on the session model (never below `sonnet`).** The writer never grades its own work, and inside the execution-loop neither does the main session (`independent-review.md`). On a failure, the correction goes to a cheap subagent instead of being rewritten by the strong model.
-6. **Retry cap:** the same item failing twice on Haiku → the strong model does it, or re-delegates with `model: "sonnet"`.
+5. **Review in a fresh subagent on the session model.** The writer never grades its own work, and inside the execution-loop neither does the main session (`independent-review.md`). On a failure, the correction goes to a cheap subagent instead of being rewritten by the strong model.
+6. **Retry cap:** the same item failing twice on Haiku → the session model does it.
 
 ## Other AI runtimes
 
@@ -53,5 +53,5 @@ Do NOT delegate:
 | Spawning the subagent without `model: "haiku"` | Pass it on every call |
 | Summarizing the requirements in the briefing | Copy them verbatim; check reports against the full list |
 | Letting the writer grade the result | QA/review goes to a fresh subagent on the session model, never the writer |
-| Looping on the same failing item | Two failures → strong model or `sonnet` |
+| Looping on the same failing item | Two failures → the session model does it |
 | Delegating tiny or ambiguous work | Do it directly |

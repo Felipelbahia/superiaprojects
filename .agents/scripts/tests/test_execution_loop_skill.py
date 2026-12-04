@@ -96,8 +96,14 @@ class ExecutionLoopSkillTest(unittest.TestCase):
             mutated = "\n".join(line for j, line in enumerate(lines) if j != i)
             self.assertNotEqual(table_phases(mutated), PHASES, f"deleting row {lines[i][:30]!r} went unnoticed")
 
-    def test_model_floor_is_stated_in_the_section(self):
-        self.assertIn("sonnet", section(self.loop, "Context per phase"))
+    def test_model_rule_is_haiku_only_in_execucao(self):
+        """Owner, 2026-12-04: only Execução writes on Haiku; every other phase and subagent uses the session model."""
+        reader = (SKILLS / "execution-loop" / "reader-briefing.md").read_text(encoding="utf-8")
+        for name, text in (("SKILL", self.loop), ("review", self.review), ("reader", reader), ("opus-haiku", self.haiku)):
+            self.assertNotIn("sonnet", text.lower(), f"{name} still names sonnet")
+        rule = "Only the writing of Execução runs on Haiku; every other phase and subagent runs on the session model"
+        self.assertEqual((self.loop + self.review).count(rule), 1)
+        self.assertIn(rule, section(self.loop, "Context per phase"))
 
     def test_classes_severities_and_lens_skills(self):
         for word in CLASSES + SEVERITIES + LENS_SKILLS:
@@ -291,10 +297,6 @@ class ExecutionLoopSkillTest(unittest.TestCase):
         opening = opening[:opening.index("\n\n")]
         for anchor in ("cycle's diff", "git hash-object"):
             self.assertIn(anchor, opening)
-
-    def test_b4_model_floor_is_written_once(self):
-        self.assertEqual((self.loop + self.review).count("never below `sonnet`"), 1)
-        self.assertIn("never below `sonnet`", section(self.loop, "Context per phase"))
 
     def test_b6_aceite_is_a_named_phase(self):
         names = [l for l in self.loop.splitlines() if l.startswith("Phase names")][0]
