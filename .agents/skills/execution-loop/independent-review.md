@@ -1,6 +1,6 @@
 # Independent review: QA, rubric review and Debug in a fresh context
 
-Used by `SKILL.md` ("Context per phase", "Who grades"). The author of a deliverable is the worst judge of it: the session remembers what it meant, so it grades what it meant. Whoever grades or investigates runs in a **new subagent** that never sees the conversation. Every reviewer and investigator runs on the session's model, **never below `sonnet`**, in every loop, with no size exception.
+Used by `SKILL.md` ("Context per phase", "Who grades"). The author of a deliverable is the worst judge of it: the session remembers what it meant, so it grades what it meant. Whoever grades or investigates runs in a **new subagent** that never sees the conversation. Every reviewer and investigator runs on the model set in *Context per phase* of `SKILL.md`, in every loop, with no size exception.
 
 The reviewer **points, it does not fix**. The main session and the Debug phase deepen and correct.
 
@@ -10,7 +10,7 @@ The reviewer **points, it does not fix**. The main session and the Debug phase d
 - The rubric from the latest Espec, **verbatim** (numbered items and acceptance criteria).
 - The `Tipo:` line of the Espec and the **Decisões** section, so it does not fail an intentional decision.
 - The `Evidência` column of each rubric item: the command or test to run and the files to read. Beyond the executed work, **the QA reads only those**; it does not open the whole deliverable.
-- What the executor did, always: the diff of the cycle as defined in the *Opening* of `SKILL.md` and the Execução log (`NN Execução.md`), labelled **"alegação do autor"**. The log lists what the executor (the Haiku subagents and the main session) says it did, item by item. The QA checks every claim against the diff and the test run: a claim with no matching change, a change nobody claimed, or a claim the test contradicts is a finding. Executed work is never graded from the log alone.
+- What the executor did, always: the diff of the cycle as defined in the *Opening* of `SKILL.md` and the Execução log (`NN Execução.md`), labelled **"alegação do autor"**. The log lists what the executor (the Haiku subagents and the main session) says it did, item by item. The QA checks every claim against the diff and the test run: a claim the diff or a test contradicts is `erro`, a claim with no matching change is `lacuna de evidência`, a change nobody claimed is `inconsistência`. Executed work is never graded from the log alone.
 - For fidelity items: the sources. For later cycles: the findings it flagged before (previous `NN QA.md`).
 - Never the conversation, the author's own conclusions or scores.
 
@@ -18,7 +18,7 @@ The reviewer **points, it does not fix**. The main session and the Debug phase d
 
 What a machine can check is checked by a test, not by reading. The QA runs the **full suite** (never only the affected part), and for each mechanical item that has no test yet it writes one in the project's test folder (per its `STANDARDS.md`), so the next cycle re-runs it for free. The grade of a mechanical item is the exit code of that test, quoted. The QA **never edits production code**: a failing test is a finding (`bloqueia`), and Debug and the fix come after. Reading is left for fidelity items and judgment, with a sample.
 
-A new test counts only if it can fail. For new behaviour it fails on the sha base (run it in a `git worktree` of that sha); otherwise the QA shows it failing against a deliberate mutation of the code under test, made in that scratch worktree, never in the working tree. A test that cannot fail does not count, and the item is not graded by it.
+A new test counts only if it can fail. For new behaviour it fails on the sha base (run it in a `git worktree` of that sha); otherwise the QA shows it failing against a deliberate mutation of the code under test, made in that scratch worktree, never in the working tree. The same proof applies to every test the executor added in the diff. A test that cannot fail does not count, and the item is not graded by it.
 
 ## Test tampering
 
@@ -43,7 +43,7 @@ The reviewer writes the loop's own `NN QA.md` (path given in the briefing) and e
 ```
 
 - **Classe:** `erro`, `inconsistência`, `excesso` (code, text or steps nobody needs), `falta de reuso` (a library, skill, SIP or existing project piece that already solves it), `lacuna de evidência` (a claim with nothing behind it).
-- **Severidade:** `bloqueia` (an item scores below 10; cite the item; a finding with no rubric item of its own, such as tampering, regression or security, fails every item whose files the diff touched; any grade below 10 fails, no exact number is needed) or `sugestão` (does not fail an item and never opens a cycle: at close it goes to an `inbox/MELHORIA-` note).
+- **Severidade:** `bloqueia` (an item scores below 10; cite the item; a `bloqueia` always fails at least one item: one with no rubric item of its own, such as tampering, regression or security, fails every item whose files the diff touched, or every item if it touched none; any grade below 10 fails, no exact number is needed) or `sugestão` (does not fail an item and never opens a cycle: at close it goes to an `inbox/MELHORIA-` note).
 - **Mechanical items:** the reviewer runs the scripts itself and quotes the output (the script still costs no tokens; it now runs inside the reviewer).
 - **Fidelity items:** the claim table `claim | source | verdict (CONFIRMED / CONTRADICTED / UNVERIFIABLE) | exact correction`, at least 8 claims per document, claims of absence included. Any CONTRADICTED claim fails the item. The "exact correction" is an old → new swap of a fact or a word; a change of approach or design is not a correction and is never proposed.
 

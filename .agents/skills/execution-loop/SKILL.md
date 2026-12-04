@@ -37,7 +37,7 @@ Orchestrate (this skill; dispatch workflow `/orchestrate` only if Execução nee
      any item < 10?
         └─ 05 Debug → fresh investigator + skill: systematic-debugging
         └─ 06 Espec → correction table only (Delta), then Execução and QA
-     all items = 10  → loop ends; every `sugestão` goes to `inbox/MELHORIA-`
+     all items = 10  → NN Aceite (owner's acceptance, Close); every `sugestão` → `inbox/MELHORIA-`
      Orçamento (default 2 cycles) spent, still < 10 → STOP, hand the decision to the owner
 ```
 
@@ -54,7 +54,7 @@ Orchestrate (this skill; dispatch workflow `/orchestrate` only if Execução nee
 | Goal | `.../<Título Curto do Objetivo>/` | Short, human-readable title (same style as CLAUDE.md's `{Task Name}` convention — not a slug). |
 | Phase file | `.../NN Nome.md` | Two-digit counter, **never resets** for the life of the run — it keeps climbing across every cycle and restart. |
 
-Phase names, in order: `Brainstorm` → `Espec` → `Plan` → `Execução` → `QA` → `Debug`.
+Phase names, in order: `Brainstorm` → `Espec` → `Plan` → `Execução` → `QA` → `Debug`, then `Aceite` (the owner's records, never in a QA file).
 
 **Phase contents**
 
@@ -105,11 +105,11 @@ Tipo: <código | conteúdo | dados | automação | skill/regras>
 - Never grade Execução from memory — re-derive evidence the same way (`grep`, `diff`, run the actual test/command), exactly as skill `verification-before-completion` requires project-wide.
 - A test count cited as evidence comes from a full-suite run made after the last edit of that item; a partial or stale run earns no score.
 
-**Opening (before the Execução of cycle 1):** record in the Plan the sha base (`git rev-parse HEAD`), the `Scope:`, a snapshot of `git status --porcelain` (whole repo) and the baseline of the full suite: test count and failing tests by name. **No baseline recorded:** the QA rebuilds it by running the suite in a `git worktree` of the sha base before grading. The diff of the loop, the only definition: `git diff --name-status <sha base>` plus the untracked files, over the whole repo; a new path outside the `Scope:` that is not in the snapshot is a finding. From cycle 2 on, the same list is compared with the one in the previous QA (this catches deleted files). A failing test that is not in the baseline belongs to this loop.
+**Opening (before the Execução of cycle 1):** record in the Plan the sha base (`git rev-parse HEAD`), the `Scope:`, a snapshot of `git status --porcelain` (whole repo) and the baseline of the full suite: test count and failing tests by name. **No baseline recorded:** the QA rebuilds it by running the suite in a `git worktree` of the sha base before grading. The diff of the loop, the only definition: `git diff --name-status <sha base>` plus the untracked files, over the whole repo; a new path outside the `Scope:` that is not in the snapshot is a finding. Each QA records that list with the `git hash-object` of every path; the cycle's diff is every path whose hash changed, appeared or disappeared since the previous QA (deleted files included). A failing test that is not in the baseline belongs to this loop.
 
 **Data deliverables (scraped or API data):** the item is "new stratified sample of ≥ 30 rows with divergence ≤ X%", X agreed in the Brainstorm, never "0 contradictions"; record the rate per round; a waived measurement is "não medido", never 10. Procedure and prompt: skill `conferencia-por-amostra`; run the hub `checklist.py` at every code cycle.
 
-**Who grades:** the author never grades own work. Every item is graded by the fresh QA reviewer of `independent-review.md` (session model, never below `sonnet`), who also reports findings beyond the rubric. *Mechanical items* are graded by a script or test re-run every cycle (skill `deliverable-verification`, never written from scratch), and the reviewer quotes its output. *Fidelity items* are graded from the reviewer's claim table (≥ 8 claims per document, absences included; any CONTRADICTED claim fails the item; no table = not graded). A CONTRADICTED claim a script can check becomes a new check, so the same error never needs a reviewer again.
+**Who grades:** the author never grades own work. Every item is graded by the fresh QA reviewer of `independent-review.md` (model per *Context per phase*), who also reports findings beyond the rubric. *Mechanical items* are graded by a script or test re-run every cycle (skill `deliverable-verification`, never written from scratch), and the reviewer quotes its output. *Fidelity items* are graded from the reviewer's claim table (≥ 8 claims per document, absences included; any CONTRADICTED claim fails the item; no table = not graded). A CONTRADICTED claim a script can check becomes a new check, so the same error never needs a reviewer again.
 
 **Delta (cycle 2 onward):** the new Espec exists only to fix what the QA failed. It is one table, `| Item | Causa | Correção | Teste que prova |`, one row per failing item: the cause cites the section of `NN Debug.md` (path, not a copy), the correction says what changes, the test is the command that turns the item to 10. It never restates the problem, the requirements or the passing items (they stay "unchanged since `NN QA.md`, grade 10"); a decision enters only when a correction needs it. The table is the plan: no separate Plan file in these cycles. The next QA re-runs every automated check (full suite, `verify.py`, the tests written in earlier cycles) and grades the failing items plus any item whose files appear in the cycle's diff; the other items are not re-graded and keep their grade, unless one of their checks turns red: that is a regression, the item loses its 10 and the finding is `bloqueia`. For fidelity items it re-checks only the changed sections plus every claim flagged before. Items graded by reading have no check, so a regression there is caught only when their files are in the diff: a known limit.
 
@@ -133,7 +133,7 @@ Loop-specific points (details, retry cap and skip conditions live in the skill):
 - The Execução log records which items went to which subagent/model.
 - Skip the delegation when the user says "sem Haiku" / "faça direto", or per the skill's "Do NOT delegate" list.
 
-**Reader subagents (they read images or documents and return findings):** session model, never below `sonnet`. Use the template and the final cross-check in `reader-briefing.md`; the cross-check is done by the main session, never by a reader.
+**Reader subagents (they read images or documents and return findings):** model per *Context per phase*. Use the template and the final cross-check in `reader-briefing.md`; the cross-check is done by the main session, never by a reader.
 
 ## Docs Gate (only when the project has `_projectdefines/`)
 
@@ -155,10 +155,8 @@ When the loop serves a plan item, name the goal folder `<ID> <Title>` (for examp
 | Resetting the file counter each cycle (`01 Espec` again in cycle 2) | Counter is global to the run — cycle 2 starts wherever cycle 1 left off |
 | Grading QA against a rubric written from memory | Rubric = the numbered items from the most recent Espec, verbatim |
 | Creating a new date folder every time you touch an already-running loop | Reuse the existing date+goal folder; only fresh demands get a fresh date |
-| Letting the loop run past its Orçamento (2 cycles by default, 5 at most) unattended | Hard stop, hand off to the owner |
 | Another session or loop works in the same repo | `scope_check` compares with the newest plan, which may be theirs. Commit by path (never `git add -A`), check `git status` before each batch, never edit the other loop's files, and expand your `Scope:` only for your own files |
-| Leaving earlier loops uncommitted without expanding `Scope:` | `scope_check.py` compares against the newest plan; expand its `Scope:` or commit each loop before starting the next |
 | Treating a closed loop's 10/10 as covering later additions | Reopen with a new Espec whose rubric names the new material; the old grade stays valid only for the old rubric |
 | Skipping Brainstorm because "the ask is obvious" | It still runs once — it's what the Socratic Gate already requires before any build |
 | Discovering mid-Execução that a real-environment proof runs third-party code the agent may not run | List those steps in Brainstorm and agree `!` or a temporary exact-command rule up front; remove the rule at close |
-| Proving "nothing changed" with one `git status`, in a repo other sessions also touch | Timestamp marker + `git status --porcelain` snapshots before/after + `find -newer`; attribute every difference (who is the file's only writer, does it appear in the transcript) before grading |
+| Proving "nothing changed" with one `git status`, in a repo other sessions also touch | Compare with the snapshot of the *Opening* (`git status --porcelain`) and attribute every difference (who is the file's only writer, does it appear in the transcript) before grading |

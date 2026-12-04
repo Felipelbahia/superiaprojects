@@ -37,6 +37,35 @@ def section(text: str, heading: str) -> str:
     return m.group(1) if m else ""
 
 
+def closing_words(text: str) -> list[str]:
+    return [w for w in REMOVED_RULE if w in text]
+
+
+def too_long(text: str) -> bool:
+    return len(text.splitlines()) > MAX_LINES
+
+
+# Skills of a SIP hub outside the kit. The SIP pointers (`.agents/skills/sip-*`) are gitignored, so a clean clone has
+# neither pointer nor hub: there the name is accepted as declared here. With the pointer on disk the hub must resolve it.
+EXTERNAL = {"geral-anti-slop": "sip-marketing"}
+
+
+def missing_named_skills(text: str, resolve, skills: Path = SKILLS) -> list[str]:
+    """Skills named in `text` that exist nowhere: not local, not resolved, not an EXTERNAL one on a machine without its SIP."""
+    names = set(re.findall(r"(?:skill|SUB-SKILL:\*\*) `?([a-z0-9]+(?:-[a-z0-9]+)+|[a-z]+)`?(?=[\s,.;)|])", text))
+    names -= {"defines", "that", "the", "to", "or", "here"}
+    names |= {"oss-scout", "webapp-testing", "ponytail-review", "geral-anti-slop", "opus-haiku"} & set(
+        re.findall(r"`([a-z0-9-]+)`", text))
+    missing = []
+    for name in sorted(names):
+        if (skills / name / "SKILL.md").exists() or f"/{name}/SKILL.md" in resolve(name):
+            continue
+        if name in EXTERNAL and not (skills / EXTERNAL[name] / "SKILL.md").exists():
+            continue
+        missing.append(name)
+    return missing
+
+
 def table_phases(body: str) -> list[str]:
     """First cell of every data row of the markdown table in `body`, header and separator skipped."""
     cells = [line.split("|")[1].strip() for line in body.splitlines() if line.startswith("|")]
@@ -234,16 +263,72 @@ class ExecutionLoopSkillTest(unittest.TestCase):
 
     def test_every_named_skill_exists(self):
         import subprocess, sys
-        names = set(re.findall(r"(?:skill|SUB-SKILL:\*\*) `?([a-z0-9]+(?:-[a-z0-9]+)+|[a-z]+)`?(?=[\s,.;)|])",
-                               self.loop + self.review))
-        names -= {"defines", "that", "the", "to", "or"}
-        names |= {"oss-scout", "webapp-testing", "ponytail-review", "geral-anti-slop", "opus-haiku"}
         script = SKILLS.parent / "scripts" / "resolve_skill.py"
-        for name in sorted(names):
-            if (SKILLS / name / "SKILL.md").exists():
-                continue
-            out = subprocess.run([sys.executable, str(script), name], capture_output=True, text=True).stdout
-            self.assertIn(f"/{name}/SKILL.md", out, f"skill {name!r} named in the loop does not exist")
+        resolve = lambda n: subprocess.run([sys.executable, str(script), n], capture_output=True, text=True).stdout
+        self.assertEqual(missing_named_skills(self.loop + self.review, resolve), [])
+
+    # --- MELHORIA-002 (sugestões do loop 2026_12_04) ---
+
+    def test_named_skills_hold_without_the_hubs(self):
+        """B3: a clean clone has no SIP hubs on disk; the check must still pass (resolver finds nothing)."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as clone:  # a clean clone: kit skills present, no sip-* pointer, no hub
+            fake = Path(clone)
+            for d in SKILLS.iterdir():
+                if (d / "SKILL.md").exists() and not d.name.startswith("sip-"):
+                    (fake / d.name).mkdir()
+                    (fake / d.name / "SKILL.md").touch()
+            self.assertEqual(missing_named_skills(self.loop + self.review, lambda n: "", fake), [])
+        self.assertEqual(missing_named_skills("skill `no-such-skill-x` here", lambda n: ""), ["no-such-skill-x"])
+        if (SKILLS / "sip-marketing" / "SKILL.md").exists():  # this machine has the SIP: a missing hub skill is caught
+            self.assertEqual(missing_named_skills("skill `geral-anti-slop` here", lambda n: ""), ["geral-anti-slop"])
+
+    def test_b1_no_find_newer_anywhere(self):
+        self.assertNotIn("-newer", self.loop)
+
+    def test_b2_cycle_diff_is_defined_in_the_opening(self):
+        opening = self.loop[self.loop.index("**Opening"):]
+        opening = opening[:opening.index("\n\n")]
+        for anchor in ("cycle's diff", "git hash-object"):
+            self.assertIn(anchor, opening)
+
+    def test_b4_model_floor_is_written_once(self):
+        self.assertEqual((self.loop + self.review).count("never below `sonnet`"), 1)
+        self.assertIn("never below `sonnet`", section(self.loop, "Context per phase"))
+
+    def test_b6_aceite_is_a_named_phase(self):
+        names = [l for l in self.loop.splitlines() if l.startswith("Phase names")][0]
+        self.assertIn("`Aceite`", names)
+        core = section(self.loop, "Core Pattern")
+        self.assertIn("Aceite", core[:core.index("```", core.index("```") + 3)])
+
+    def test_b7_every_bloqueia_fails_an_item(self):
+        self.assertIn("always fails at least one item", self.review)
+
+    def test_a13_guards_catch_a_mutation(self):
+        """The three regression guards passed on the sha base; prove each one can fail."""
+        self.assertTrue(closing_words("A Closing test lets it skip QA."))
+        self.assertTrue(SIZE_EXCEPTIONS.search("Only for large loops."))
+        self.assertTrue(too_long("x\n" * (MAX_LINES + 1)))
+        self.assertFalse(closing_words(self.loop) or closing_words(self.review))
+        self.assertFalse(too_long(self.loop))
+
+    def test_a14_deliverable_verification_quotes_the_loop(self):
+        dv = (SKILLS / "deliverable-verification" / "SKILL.md").read_text(encoding="utf-8")
+        line = [l for l in dv.splitlines() if "*Who grades*" in l][0]
+        quoted = re.findall(r'"([^"]+)"', line)
+        self.assertTrue(quoted, "no quoted phrase of the loop")
+        for q in quoted:
+            self.assertIn(q, self.loop, f"deliverable-verification quotes {q!r}, absent from execution-loop")
+
+    def test_a15_executor_tests_must_be_able_to_fail(self):
+        self.assertIn("every test the executor added", section(self.review, "Tests the QA writes"))
+
+    def test_scenario1_false_claim_classes(self):
+        inputs = section(self.review, "Inputs (the QA reviewer gets this and nothing else)")
+        for anchor in ("contradicts is `erro`", "no matching change is `lacuna de evidência`",
+                       "nobody claimed is `inconsistência`"):
+            self.assertIn(anchor, inputs)
 
     def test_debug_gets_confirmed_requirements(self):
         self.assertIn("Requisitos confirmados", section(self.review, "Debug scope"))

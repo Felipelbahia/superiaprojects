@@ -23,7 +23,7 @@ Generalized from a real diagnosis (13 parts, 340 KB) whose verification script f
 
 ## When to Use
 
-- **QA of an execution-loop** with document-shaped items: `verify.py` is the "verification script kept in the repository" that the loop's *Who grades* rule requires for mechanical items. Quote its table as evidence.
+- **QA of an execution-loop** with document-shaped items: `verify.py` is the "script or test re-run every cycle" that the loop's *Who grades* rule requires for mechanical items. Quote its table as evidence.
 - **A deliverable built from parts** (`parts/*.md` + registries + one generated file): use `build.py` too.
 - **Adding a part, finding, question or backlog row**: use `next_id.py`, never guess an id.
 - **Not for** fidelity ("does the text match the screen/source?"): that is the independent reviewer's job in the execution-loop. Not for code with its own test suite.
