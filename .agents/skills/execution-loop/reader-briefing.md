@@ -1,6 +1,6 @@
 # Reader subagent briefing template
 
-Use with the "Briefing for reader subagents" rule in `SKILL.md`: one briefing per reader, one folder (or document set) per reader. Fill the `<...>` fields; keep the labels and the last paragraph verbatim. Run readers on the session's model, never below `sonnet`.
+Use with the "Reader subagents" rule in `SKILL.md`: one briefing per reader, one folder (or document set) per reader. Fill the `<...>` fields; keep the labels and the last paragraph verbatim. Run readers on the session's model, never below `sonnet`.
 
 ```text
 Contexto: <objetivo, escopo>. Tarefa: leia TODAS as imagens/arquivos de <pasta> (Read em cada um, em ordem de nome). Antes, leia <molde> e <lista de eventos/fontes existentes>.
