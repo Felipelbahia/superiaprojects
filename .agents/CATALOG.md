@@ -40,13 +40,13 @@ Estes recursos regem os processos de desenvolvimento, resolução de skills e go
 - [Database & Storage](#database--storage) (`6` recursos)
   - [Bancos Relacionais (PostgreSQL & SQL)](#bancos-relacionais-postgresql--sql) (`3`)
   - [Modelagem & Migrações de Banco](#modelagem--migrações-de-banco) (`3`)
-- [DevOps & Cloud Infra](#devops--cloud-infra) (`60` recursos)
+- [DevOps & Cloud Infra](#devops--cloud-infra) (`59` recursos)
   - [Infraestrutura como Código (Terraform / Cloud)](#infraestrutura-como-código-terraform--cloud) (`3`)
   - [Orquestração Kubernetes & Contêineres](#orquestração-kubernetes--contêineres) (`2`)
-  - [Pipelines de CI/CD & Deploy Contínuo](#pipelines-de-cicd--deploy-contínuo) (`55`)
-- [Frontend & UI/UX](#frontend--uiux) (`212` recursos)
+  - [Pipelines de CI/CD & Deploy Contínuo](#pipelines-de-cicd--deploy-contínuo) (`54`)
+- [Frontend & UI/UX](#frontend--uiux) (`213` recursos)
   - [Acessibilidade Web (A11y & WCAG)](#acessibilidade-web-a11y--wcag) (`4`)
-  - [Componentes de Interface & Interação](#componentes-de-interface--interação) (`186`)
+  - [Componentes de Interface & Interação](#componentes-de-interface--interação) (`187`)
   - [Design Systems & Estilização Moderna](#design-systems--estilização-moderna) (`10`)
   - [Frameworks Web Modernos (React & Next.js)](#frameworks-web-modernos-react--nextjs) (`12`)
 - [Gestão de Produtos e Projetos](#gestão-de-produtos-e-projetos) (`16` recursos)
@@ -476,7 +476,7 @@ Total de recursos nesta macro-área: `6`
 
 ## <a id="devops--cloud-infra"></a>DevOps & Cloud Infra
 
-Total de recursos nesta macro-área: `60`
+Total de recursos nesta macro-área: `59`
 
 ### <a id="infraestrutura-como-código-terraform--cloud"></a>Infraestrutura como Código (Terraform / Cloud)
 
@@ -509,7 +509,6 @@ Total de recursos nesta macro-área: `60`
 | <a id="memory-safety-patterns"></a>**`memory-safety-patterns`** | `Skill` | `0 Padrões` | Implemente programação segura de memória com RAII, propriedade, ponteiros inteligentes e gerenciamento de recursos em Rust, C++ e C. Use ao escrever códigos de sistemas seguros, gerenciar recursos ou prevenir bugs de memória. |
 | <a id="mtls-configuration"></a>**`mtls-configuration`** | `Skill` | `0 Padrões` | Configure o TLS mútuo (mTLS) para comunicação entre serviços de confiança zero. Use ao implementar redes de confiança zero, gerenciamento de certificados ou proteger a comunicação de serviço interno. |
 | <a id="on-call-handoff-patterns"></a>**`on-call-handoff-patterns`** | `Skill` | `0 Padrões` | Domine a transferência de turnos de plantão com transferência de contexto, procedimentos de escalonamento e documentação. Use ao fazer a transição de responsabilidades de plantão, documentar resumos de turnos ou melhorar processos de plantão. |
-| <a id="opus-haiku"></a>**`opus-haiku`** | `Skill` | `0 Padrões` | Use quando o usuário invoca /opus-haiku ou pede para salvar o uso do plano delegando a escrita do código para um modelo mais barato enquanto o modelo principal planeja e revisa, e na fase de Execução do loop de execução. |
 | <a id="ponytail"></a>**`ponytail`** | `Skill` | `0 Padrões` | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says "ponytail", "be lazy", "simplest solution", "yagni", or complains about over-engineering or bloat. Levels: lite, full (default), ultra. |
 | <a id="receiving-code-review"></a>**`receiving-code-review`** | `Skill` | `0 Padrões` | Use ao receber feedback de revisão de código, antes de implementar sugestões, especialmente se o feedback parecer pouco claro ou tecnicamente questionável - requer rigor técnico e verificação, não acordo performativo ou implementação cega |
 | <a id="secrets-management"></a>**`secrets-management`** | `Skill` | `0 Padrões` | Implemente o gerenciamento seguro de segredos para pipelines de CI/CD usando Vault, AWS Secrets Manager ou soluções de plataforma nativa. Use ao lidar com credenciais confidenciais, alternar segredos ou proteger ambientes de CI/CD. |
@@ -557,7 +556,7 @@ Total de recursos nesta macro-área: `60`
 
 ## <a id="frontend--uiux"></a>Frontend & UI/UX
 
-Total de recursos nesta macro-área: `212`
+Total de recursos nesta macro-área: `213`
 
 ### <a id="acessibilidade-web-a11y--wcag"></a>Acessibilidade Web (A11y & WCAG)
 
@@ -626,6 +625,7 @@ Total de recursos nesta macro-área: `212`
 | <a id="nodejs-backend-patterns"></a>**`nodejs-backend-patterns`** | `Skill` | `0 Padrões` | Crie serviços de back-end Node.js prontos para produção com Express/Fastify, implementando padrões de middleware, tratamento de erros, autenticação, integração de banco de dados e práticas recomendadas de design de API. Use ao criar servidores Node.js, APIs REST, back-ends GraphQL ou arquiteturas de microsserviços. |
 | <a id="nodejs-best-practices"></a>**`nodejs-best-practices`** | `Skill` | `0 Padrões` | Princípios de desenvolvimento e tomada de decisões do Node.js. Seleção de estrutura, padrões assíncronos, segurança e arquitetura. Ensina a pensar, não a copiar. |
 | <a id="nx-workspace-patterns"></a>**`nx-workspace-patterns`** | `Skill` | `0 Padrões` | Configure e otimize espaços de trabalho Nx monorepo. Use ao configurar o Nx, configurar limites do projeto, otimizar o cache de build ou implementar comandos afetados. |
+| <a id="opus-haiku"></a>**`opus-haiku`** | `Skill` | `0 Padrões` | Use quando o usuário invoca /opus-haiku ou pede para salvar o uso do plano delegando a escrita do código para um modelo mais barato enquanto o modelo principal planeja e instrui, e na fase de Execução do loop de execução. |
 | <a id="paypal-integration"></a>**`paypal-integration`** | `Skill` | `0 Padrões` | Integre o processamento de pagamentos do PayPal com suporte para check-out expresso, assinaturas e gerenciamento de reembolsos. Use ao implementar pagamentos do PayPal, processar transações on-line ou criar fluxos de checkout de comércio eletrônico. |
 | <a id="pci-compliance"></a>**`pci-compliance`** | `Skill` | `0 Padrões` | Implemente os requisitos de conformidade do PCI DSS para o manuseio seguro de dados de cartões de pagamento e sistemas de pagamento. Use ao proteger o processamento de pagamentos, alcançar a conformidade com PCI ou implementar medidas de segurança de cartões de pagamento. |
 | <a id="projection-patterns"></a>**`projection-patterns`** | `Skill` | `0 Padrões` | Crie modelos de leitura e projeções a partir de fluxos de eventos. Use ao implementar lados de leitura do CQRS, criar visualizações materializadas ou otimizar o desempenho de consultas em sistemas originados por eventos. |
