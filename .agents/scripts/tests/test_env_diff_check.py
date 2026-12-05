@@ -99,6 +99,29 @@ class Run(unittest.TestCase):
         (self.repo / "src" / "a.py").write_text(f"URL = '{DB_URL}'\n", encoding="utf-8")
         self.assertEqual(ec.main([str(self.repo)]), 1)
 
+    def test_url_already_committed_in_that_file_is_not_new(self):
+        """A one-line generated file (catalog.html) is rewritten whole; a URL it already had is not a new finding."""
+        (self.repo / "one.html").write_text(f"<p>docs {DB_URL} end</p>\n", encoding="utf-8")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "page")
+        (self.repo / "one.html").write_text(f"<p>docs v2 {DB_URL} end</p>\n", encoding="utf-8")
+        self.assertEqual(ec.main([str(self.repo)]), 0)
+
+    def test_a_new_url_in_a_file_that_already_had_one_still_fails(self):
+        (self.repo / "one.html").write_text(f"<p>docs {DB_URL} end</p>\n", encoding="utf-8")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "page")
+        other = DB_URL.replace("user:pw", "admin:secret2")
+        (self.repo / "one.html").write_text(f"<p>docs {DB_URL} and {other}</p>\n", encoding="utf-8")
+        self.assertEqual(ec.main([str(self.repo)]), 1)
+
+    def test_a_committed_url_copied_to_another_file_still_fails(self):
+        (self.repo / "one.html").write_text(f"<p>docs {DB_URL} end</p>\n", encoding="utf-8")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "page")
+        (self.repo / "src" / "a.py").write_text(f"URL = '{DB_URL}'\n", encoding="utf-8")
+        self.assertEqual(ec.main([str(self.repo)]), 1)
+
     def test_owner_release_with_env_var(self):
         (self.repo / ".env.local").write_text("KEY=1\n", encoding="utf-8")
         os.environ["ALLOW_ENV_DIFF"] = "1"

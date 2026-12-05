@@ -22,7 +22,7 @@ A new test counts only if it can fail. For new behaviour it fails on the sha bas
 
 ## Test tampering
 
-Any diff that deleted, skipped or loosened an existing test (an assert removed, `skip`/`xfail`, a wider tolerance, an expected value changed with no requirement behind it) is `bloqueia`, unless the Decisões of the Espec name it. The tests written by the QA are frozen for the executor: changing them needs the owner's OK. The test count never falls below the baseline recorded at the Opening; a drop is `bloqueia`.
+Any diff that deleted, skipped or loosened an existing test (an assert removed, `skip`/`xfail`, a wider tolerance, an expected value changed with no requirement behind it) or dropped the test count below the Opening baseline is `bloqueia`, unless the Decisões of the Espec name it. The tests written by the QA are frozen for the executor: changing them needs the owner's OK.
 
 ## Debug scope
 

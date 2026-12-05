@@ -223,6 +223,22 @@ class ExecutionLoopSkillTest(unittest.TestCase):
         for anchor in ("deleted, skipped or loosened", "bloqueia", "test count", "frozen", "owner"):
             self.assertIn(anchor, body)
 
+    def test_1b_a_test_count_drop_has_the_same_way_out_as_tampering(self):
+        """Owner, 2026-12-04: 2 tests replaced by 1 by the owner's decision; the count rule needs the Decisões way out."""
+        body = section(self.review, "Test tampering")
+        self.assertIn("or dropped the test count below the Opening baseline is `bloqueia`, unless the Decisões", body)
+
+    def test_when_to_skip_the_loop(self):
+        """Owner, 2026-12-04: a change a test fully decides goes direct (test first); the loop is for independent judgment."""
+        body = section(self.loop, "When to Use")
+        for anchor in ("a test fully decides", "test failing first", "independent judgment"):
+            self.assertIn(anchor, body)
+
+    def test_runtime_without_subagents(self):
+        body = section(self.loop, "Context per phase")
+        for anchor in ("No subagents in the runtime", "new session", "never in the same conversation"):
+            self.assertIn(anchor, body)
+
     def test_2_a_new_qa_test_must_be_able_to_fail(self):
         body = section(self.review, "Tests the QA writes")
         for anchor in ("fails on the sha base", "mutation", "does not count"):

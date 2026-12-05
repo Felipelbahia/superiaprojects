@@ -8,7 +8,8 @@ Usage:
 Looks at what changed against HEAD (tracked and untracked, never gitignored files):
   - paths: `.env*` and `*.env` (except `.example` / `.sample` / `.template`), local config (`*.local.*`,
     `local_settings.py`, `.mcp.json`), migrations and schema files;
-  - added lines: a database connection URL with credentials.
+  - added lines: a database connection URL with credentials that the file did not already have at HEAD (a one-line
+    generated file such as catalog.html is rewritten whole; a URL it already had is not new; a copy into another file is).
 Exit 0: nothing found (or not a git repository: a warning is printed). Exit 1: every finding, one per line.
 The owner releases one commit with ALLOW_ENV_DIFF=1 (after saying so in chat; the reason goes in the plan).
 Standard library only.
@@ -26,6 +27,7 @@ TEMPLATE_SUFFIX = (".example", ".sample", ".template")
 MIGRATION_DIRS = {"migrations", "migration"}
 SCHEMA_FILES = {"schema.prisma", "schema.sql"}
 DB_URL = re.compile(r"\b(postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss)://[^/\s'\"]*@")
+DB_URL_FULL = re.compile(DB_URL.pattern + r"[^\s'\"<>\\]*")
 
 
 def path_problem(path: str):
@@ -46,8 +48,21 @@ def line_problem(line: str):
     return "database connection URL with credentials" if DB_URL.search(line) else None
 
 
+def urls(text: str) -> set[str]:
+    return {m.group(0) for m in DB_URL_FULL.finditer(text)}
+
+
+def committed_urls(repo: Path, path: str) -> set[str]:
+    """Database URLs the file already had at HEAD (empty for a new file or a repo without HEAD)."""
+    if not git_changes.has_head(repo):
+        return set()
+    old = git_changes.git(repo, "show", f"HEAD:./{path}")
+    return urls(old.stdout) if old.returncode == 0 else set()
+
+
 def findings(repo: Path, staged: bool = False) -> list[str]:
     out = []
+    old_urls: dict[str, set[str]] = {}
     for path in git_changes.changed_paths(repo, staged):
         problem = path_problem(path)
         if problem:
@@ -55,6 +70,11 @@ def findings(repo: Path, staged: bool = False) -> list[str]:
     seen = set()
     for path, line in git_changes.added_lines(repo, staged):
         problem = line_problem(line)
+        if problem:
+            if path not in old_urls:
+                old_urls[path] = committed_urls(repo, path)
+            if not urls(line) - old_urls[path]:
+                problem = None
         if problem and (path, problem) not in seen:
             seen.add((path, problem))
             out.append(f"{path}: {problem}")

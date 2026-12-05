@@ -21,6 +21,7 @@ Take an order, dig until it is understood and confirmed by the owner, specify, p
 - A new feature, build, refactor, or "significant change" (CLAUDE.md's Request Classifier: COMPLEX CODE / DESIGN-UI / New Feature-Build).
 - Any task that benefits from an explicit, gradeable definition of "done" instead of an implicit one.
 - **NOT** for one-line fixes, pure Q&A, or SIMPLE TASK requests (run/check/list/known-issue debug) — the overhead isn't worth it.
+- **NOT** when a test fully decides the result and the owner reviews the diff: do it directly, test failing first, with a plan file. The loop pays for a fresh subagent only where quality needs an independent judgment.
 - CLAUDE.md's Global Socratic Gate decides *when* to offer this skill to the user; this skill defines *how* the loop runs once accepted.
 
 ## Core Pattern
@@ -41,7 +42,7 @@ Orchestrate (this skill; dispatch workflow `/orchestrate` only if Execução nee
      Orçamento (default 2 cycles) spent, still < 10 → STOP, hand the decision to the owner
 ```
 
-**Reaching sub-skills, agents, workflows:** skills live at `.agents/skills/<name>/SKILL.md`, agents at `.agents/agents/<name>.md`, workflows (`/command`) at `.agents/workflows/<name>.md`. Not in this project? They are in the global base (`/Users/macbookpro/Documents/IA Projects/_Plataforma/0 Padrões/.agents/`): resolve with `python3 "/Users/macbookpro/Documents/IA Projects/_Plataforma/0 Padrões/.agents/scripts/resolve_skill.py" <name>`. `brainstorming`, `spec-writing`, `plan-writing`, `executing-plans` and `systematic-debugging` are in the SIP núcleo (already linked in recent projects); `opus-haiku` and `project-defines` are not. An `Unknown skill` is not an error: resolve it the same way and tell the owner in one line. An agent is *who* works; a workflow is a procedure run with `/name`.
+**Reaching sub-skills, agents, workflows:** in the project's `.agents/skills|agents|workflows/`; not there, run `python3 "/Users/macbookpro/Documents/IA Projects/_Plataforma/0 Padrões/.agents/scripts/resolve_skill.py" <name>` and read the printed path. An `Unknown skill` is not an error: resolve it and tell the owner in one line.
 
 ## Quick Reference
 
@@ -69,7 +70,7 @@ Phase names, in order: `Brainstorm` → `Espec` → `Plan` → `Execução` → 
 
 ## Context per phase
 
-Whoever evaluates or improves works in a **fresh subagent that never saw the conversation**, so the main session stays small and the grade is not shaped by what the author meant. Only the writing of Execução runs on Haiku; every other phase and subagent runs on the session model. Contract: `independent-review.md`.
+Whoever evaluates or improves works in a **fresh subagent that never saw the conversation**, so the main session stays small and the grade is not shaped by what the author meant. Only the writing of Execução runs on Haiku; every other phase and subagent runs on the session model. Contract: `independent-review.md`. No subagents in the runtime: QA and Debug run in a new session that gets only the *Inputs* of that file, never in the same conversation.
 
 | Phase | Who runs it | Receives | Returns |
 |---|---|---|---|
